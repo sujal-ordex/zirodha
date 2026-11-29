@@ -11,3 +11,69 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Change the default page background */
+body {
+  background-color: white;
+  color: black;
+}
+
+/* Change Bootstrap primary color */
+.btn-primary {
+  background-color: #6c5ce7;
+  border-color: #6c5ce7;
+}
+
+/* Change button hover */
+.btn-primary:hover {
+  background-color: #5641c9;
+  border-color: #5641c9;
+}
+
+/* Change Bootstrap navbar */
+.navbar {
+  background-color: #ffffff;
+}
+
+/* Change navbar text */
+.navbar .nav-link {
+  color: #333333;
+}
+
+
+/* Footer links */
+footer a {
+  text-decoration: none;
+  color: #666666;
+}
+
+footer a:hover {
+  color: #387ed1;
+}
+
+/* Support Hero */
+#supportHero {
+  background-color: rgb(56, 126, 209);
+  color: white;
+}
+
+#supportHero a {
+  color: white;
+}
+
+#supportWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#supportHero input {
+  padding: 18px 25px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 12px;
+  background-color: white;
+  color: #333333;
+}
