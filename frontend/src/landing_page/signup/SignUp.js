@@ -32,11 +32,14 @@ function SignUp({ initialMode = "signup" }) {
         ? { username, email, password }
         : { email, password };
 
-      await axios.post(`${API_BASE_URL}${endpoint}`, payload, {
+      const res = await axios.post(`${API_BASE_URL}${endpoint}`, payload, {
         withCredentials: true,
       });
 
-      window.location.href = DASHBOARD_URL;
+      const token = res.data?.token;
+      window.location.href = token
+        ? `${DASHBOARD_URL}#token=${encodeURIComponent(token)}`
+        : DASHBOARD_URL;
     } catch (err) {
       setError(
         err.response?.data?.message ||

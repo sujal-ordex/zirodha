@@ -29,6 +29,8 @@ function issueTokenCookie(res, user) {
     ...COOKIE_OPTIONS,
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
+
+  return token;
 }
 
 router.post("/signup", async (req, res, next) => {
@@ -53,10 +55,11 @@ router.post("/signup", async (req, res, next) => {
     const newUser = new UsersModel({ username, email, role: ROLES.USER });
     const registeredUser = await UsersModel.register(newUser, password);
 
-    issueTokenCookie(res, registeredUser);
+    const token = issueTokenCookie(res, registeredUser);
 
     return res.status(201).json({
       message: "Signup successful",
+      token,
       user: sanitizeUser(registeredUser),
     });
   } catch (err) {
@@ -91,10 +94,11 @@ router.post("/login", (req, res, next) => {
       });
     }
 
-    issueTokenCookie(res, user);
+    const token = issueTokenCookie(res, user);
 
     return res.status(200).json({
       message: "Login successful",
+      token,
       user: sanitizeUser(user),
     });
   })(req, res, next);

@@ -15,9 +15,23 @@ export const AuthProvider = ({ children }) => {
 
   const refreshAuth = useCallback(async () => {
     try {
+      const hash = window.location.hash;
+      if (hash && hash.includes("token=")) {
+        const params = new URLSearchParams(hash.slice(1));
+        const hashToken = params.get("token");
+        if (hashToken) {
+          localStorage.setItem("zirodha_token", hashToken);
+          window.history.replaceState(
+            null,
+            "",
+            window.location.pathname + window.location.search
+          );
+        }
+      }
       const res = await api.get("/auth/me");
       setUser(res.data.user);
     } catch (err) {
+      localStorage.removeItem("zirodha_token");
       setUser(null);
     } finally {
       setLoading(false);
@@ -33,6 +47,7 @@ export const AuthProvider = ({ children }) => {
       (response) => response,
       (error) => {
         if (error.response?.status === 401) {
+          localStorage.removeItem("zirodha_token");
           setUser(null);
         }
         return Promise.reject(error);
@@ -46,12 +61,18 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const res = await api.post("/auth/login", { email, password });
+    if (res.data?.token) {
+      localStorage.setItem("zirodha_token", res.data.token);
+    }
     setUser(res.data.user);
     return res.data.user;
   };
 
   const signup = async (username, email, password) => {
     const res = await api.post("/auth/signup", { username, email, password });
+    if (res.data?.token) {
+      localStorage.setItem("zirodha_token", res.data.token);
+    }
     setUser(res.data.user);
     return res.data.user;
   };
@@ -60,6 +81,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await api.post("/auth/logout");
     } finally {
+      localStorage.removeItem("zirodha_token");
       setUser(null);
     }
   };
