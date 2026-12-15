@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "${BACKEND_PORT:-3002}:3002"
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: 3002
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      DASHBOARD_URL: ${DASHBOARD_URL:-http://localhost:3001}
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3002}
+        VITE_DASHBOARD_URL: ${VITE_DASHBOARD_URL:-http://localhost:3001}
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./dashboard
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3002}
+    ports:
+      - "${DASHBOARD_PORT:-3001}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
