@@ -8,10 +8,13 @@ const { sanitizeUser } = require("../utils/sanitizeUser");
 
 const router = express.Router();
 
+const isProduction =
+  process.env.NODE_ENV === "production" || process.env.RENDER === "true";
+
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  sameSite: "lax",
-  secure: process.env.NODE_ENV === "production",
+  sameSite: isProduction ? "none" : "lax",
+  secure: isProduction,
 };
 
 function issueTokenCookie(res, user) {
